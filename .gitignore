@@ -1,0 +1,17 @@
+# SIFT1M dataset (download separately, see README)
+sift/
+*.fvecs
+*.ivecs
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db
