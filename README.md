@@ -120,6 +120,7 @@ Then open [`ivf_ann_search.ipynb`](ivf_ann_search.ipynb) and run all cells.
 - Benchmarks are run over the first 50 queries of the 10,000-query SIFT1M query set (not the full set), for runtime reasons — see the notebook for the exact evaluation loop.
 - The `P` sweep rebuilds each index from a 20,000-vector subsample of the learn set (rather than the full 100,000), independent of the `P=100` index used everywhere else in the notebook.
 - K-means centroid initialization is unseeded (`np.random.choice` with no fixed seed), so re-running the notebook will reproduce the same trends but not bit-identical numbers.
+- The `P=100, M=10, k=10` operating point appears in every table above (the main comparison, and as one row in each sweep), each measured independently in its own notebook cell. QPS is wall-clock (`time.time()`) and varies ~20–30% between these measurements due to system load and timing noise, not an algorithmic difference — so QPS should be read as a **trend within each table**, not as a bit-comparable number across separate cells. Recall is more stable (0.598 in four of the five tables); the P-sweep's 0.610 is the one exception, and that's the different-learn-subsample effect noted above, not measurement noise.
 
 ## References
 
